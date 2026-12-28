@@ -19,6 +19,7 @@
 - **D11 (LR filter & tau):** Main path has no LR filter and no tau (optional extensions later) — status: decided, ours
 - **D12 (Evaluation protocol):** Choose eta on DEV, freeze it, run TEST once; report on full test set and on voting-pool subset — status: decided, ours
 - **D13 (Ollama runtime settings):** Ollama runtime settings: temperature 0, seed 42, num_ctx 2048 (to limit memory on an 8 GB laptop), keep_alive 5m. Not in the paper. Status: decided, ours.
+- **D14 (Seeker JSON & validation):** Seeker outputs are requested in JSON mode and validated with pydantic, with retries; the paper does not specify an output format. Status: decided, ours.
 - **Caption:** Exact prompt per VLM — status: undecided
 - **Question prompt:** Exact template per VLM — status: undecided
 - **Relevant issue:** Prompt text and examples — status: undecided
