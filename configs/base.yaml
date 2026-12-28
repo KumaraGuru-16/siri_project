@@ -1,0 +1,21 @@
+seed: 42
+k_candidates: 2
+relevant_issues_per_question: 1
+vlm:
+  backend: hf_llava
+  model_id: llava-hf/llava-1.5-7b-hf
+  load_in_4bit: true
+  decoding: greedy
+seeker:
+  backend: ollama
+  model: TO_BE_CHOSEN
+  temperature: 0
+confidence_words:
+  impossible_max: 0.2
+  unlikely_max: 0.4
+  possible_max: 0.7
+  likely_max: 0.9
+eta: null
+paths:
+  cache_dir: results/cache
+  splits_dir: splits
