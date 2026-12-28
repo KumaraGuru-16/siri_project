@@ -1,0 +1,11 @@
+transformers
+accelerate
+bitsandbytes
+datasets
+huggingface_hub
+pillow
+pyyaml
+pandas
+numpy
+sentencepiece
+protobuf
