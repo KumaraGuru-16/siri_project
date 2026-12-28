@@ -8,8 +8,14 @@ vlm:
   decoding: greedy
 seeker:
   backend: ollama
-  model: TO_BE_CHOSEN
+  model: qwen2.5:3b
   temperature: 0
+  max_tokens: 512
+  allow_paid_api: false
+  ollama:
+    host: http://localhost:11434
+    num_ctx: 2048
+    keep_alive: 5m
 confidence_words:
   impossible_max: 0.2
   unlikely_max: 0.4

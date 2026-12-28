@@ -3,3 +3,11 @@ huggingface_hub
 pillow
 pandas
 numpy
+pyyaml
+python-dotenv
+tenacity
+pydantic
+openai
+ollama
+psutil
+pytest

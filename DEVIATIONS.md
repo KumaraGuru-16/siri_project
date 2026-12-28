@@ -6,7 +6,7 @@
 
 ## Our choices / extensions
 
-- **D1 (Seeker LLM):** Pluggable backend; default for development is a local model via Ollama (chosen after checking RAM and `ollama list`), optional final comparison with a hosted API model (paper used GPT-4o mini) — status: decided, ours
+- **D1 (Seeker LLM):** Seeker is an open-source LLM through Ollama (qwen2.5:3b for local development; a larger open model on Colab/Kaggle for final runs, chosen later). No OpenAI API (no budget). The paper used GPT-4o mini. Status: decided, ours.
 - **D2 (Responder VLM):** Hugging Face transformers, LLaVA-1.5-7B in 4-bit on Colab/Kaggle (quantization is ours); a small VLM locally for debugging — status: decided, ours
 - **D3 (Confidence, closed sets):** Log-likelihood of each option under the VLM, softmax over candidates so they sum to 1; yes/no uses both options as the two candidates — status: decided, ours
 - **D4 (Confidence, open-ended):** Beam search with at least 2 beams, return 2 sequences, softmax over sequence log-probabilities; compare sum vs length-normalized on DEV only — status: decided, ours
@@ -18,6 +18,7 @@
 - **D10 (Metrics):** Winoground = binary accuracy on yes/no questions plus official text, image, and group scores; VQA-RAD = closed accuracy, open accuracy (normalized exact match), and overall, reported separately — status: decided, ours
 - **D11 (LR filter & tau):** Main path has no LR filter and no tau (optional extensions later) — status: decided, ours
 - **D12 (Evaluation protocol):** Choose eta on DEV, freeze it, run TEST once; report on full test set and on voting-pool subset — status: decided, ours
+- **D13 (Ollama runtime settings):** Ollama runtime settings: temperature 0, seed 42, num_ctx 2048 (to limit memory on an 8 GB laptop), keep_alive 5m. Not in the paper. Status: decided, ours.
 - **Caption:** Exact prompt per VLM — status: undecided
 - **Question prompt:** Exact template per VLM — status: undecided
 - **Relevant issue:** Prompt text and examples — status: undecided
