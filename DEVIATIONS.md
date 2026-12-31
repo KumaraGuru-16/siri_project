@@ -23,7 +23,7 @@
 - **D15 (Answer normalisation):** Answer normalisation = lowercase, punctuation to space, drop a/an/the, collapse spaces; exact match after normalisation. Status: decided, ours.
 - **D16 (Winoground metrics):** Winoground metrics = binary accuracy on the yes/no questions (primary, comparable with the paper); `all_four_correct` per example (label-based, defined for any method); official text/image/group scores computed from `P(yes)` when probabilities exist (strict `>`, ties count as failure). The paper only reports the yes/no conversion. Status: decided, ours.
 - **D17 (VQA-RAD metrics):** VQA-RAD closed = gold answer is exactly yes or no; open = the rest; closed, open and overall accuracy reported separately. Status: decided, ours.
-- **D18 (VQA-RAD image overlap):** VQA-RAD dev/test image overlap is measured by hashing and reported in the final report; splits are not modified. Status: decided, ours.
+- **D18 (VQA-RAD image overlap):** VQA-RAD dev is split by image and drawn only from train images that do not appear in test (SHA-256 of decoded image). The v1 random dev had 157 of 268 questions sharing an image with test (kept in `splits/vqa_rad_v1.json`). Changed before any model was run on dev. Test split unchanged. Status: decided, ours.
 - **Caption:** Exact prompt per VLM — status: undecided
 - **Question prompt:** Exact template per VLM — status: undecided
 - **Relevant issue:** Prompt text and examples — status: undecided

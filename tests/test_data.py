@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -11,10 +12,12 @@ pytestmark = pytest.mark.skipif(
 
 
 def test_vqa_rad_counts():
+    sp = json.loads(Path("splits/vqa_rad.json").read_text())
     dev, test = VqaRad("dev"), VqaRad("test")
-    assert (len(dev.records), len(test.records)) == (268, 451)
-    n_closed = lambda d: sum(r["kind"] == "closed" for r in d.records)
-    assert (n_closed(dev), n_closed(test)) == (153, 251)
+    assert len(test.records) == 451
+    assert sum(r["kind"] == "closed" for r in test.records) == 251
+    assert len(dev.records) == len(sp["dev"]) > 0
+    assert sp["version"] == 2 and sp["dev_image_overlap_with_test"] == 0
     uids = [r["uid"] for r in dev.records + test.records]
     assert len(uids) == len(set(uids))
 
