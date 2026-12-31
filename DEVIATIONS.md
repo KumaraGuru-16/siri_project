@@ -20,6 +20,9 @@
 - **D12 (Evaluation protocol):** Choose eta on DEV, freeze it, run TEST once; report on full test set and on voting-pool subset — status: decided, ours
 - **D13 (Ollama runtime settings):** Ollama runtime settings: temperature 0, seed 42, num_ctx 2048 (to limit memory on an 8 GB laptop), keep_alive 5m. Not in the paper. Status: decided, ours.
 - **D14 (Seeker JSON & validation):** Seeker outputs are requested in JSON mode and validated with pydantic, with retries; the paper does not specify an output format. Status: decided, ours.
+- **D15 (Answer normalisation):** Answer normalisation = lowercase, punctuation to space, drop a/an/the, collapse spaces; exact match after normalisation. Status: decided, ours.
+- **D16 (Winoground metrics):** Winoground metrics = binary accuracy on the yes/no questions (primary, comparable with the paper); `all_four_correct` per example (label-based, defined for any method); official text/image/group scores computed from `P(yes)` when probabilities exist (strict `>`, ties count as failure). The paper only reports the yes/no conversion. Status: decided, ours.
+- **D17 (VQA-RAD metrics):** VQA-RAD closed = gold answer is exactly yes or no; open = the rest; closed, open and overall accuracy reported separately. Status: decided, ours.
 - **Caption:** Exact prompt per VLM — status: undecided
 - **Question prompt:** Exact template per VLM — status: undecided
 - **Relevant issue:** Prompt text and examples — status: undecided
