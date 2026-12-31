@@ -16,6 +16,14 @@
   - *Closed question definition:* `answer.strip().lower() in ("yes", "no")`
 - **License:** `cc0-1.0` (verified in Hugging Face Hub dataset card metadata `card_data` for `flaviagiammarino/vqa-rad`).
 
+### VQA-RAD image overlap (dev vs test)
+
+Measured via `scripts/check_image_overlap.py` (SHA-256 of RGB image bytes; splits not modified per D18):
+- `dev_questions`: 268 (`dev_unique_images`: 177)
+- `test_questions`: 451 (`test_unique_images`: 203)
+- `dev_questions_whose_image_is_also_in_test`: 157
+- `dev_image_question_pairs_also_in_test`: 0
+
 ## 2. Winoground
 
 - **Source:** `facebook/winoground` (Hugging Face Hub)
