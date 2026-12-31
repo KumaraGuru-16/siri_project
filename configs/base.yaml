@@ -6,6 +6,14 @@ vlm:
   model_id: llava-hf/llava-1.5-7b-hf
   load_in_4bit: true
   decoding: greedy
+  prompt_template: "USER: <image>\n{question}\nAnswer the question using a single word or phrase. ASSISTANT:"
+  caption_prompt: "USER: <image>\nDescribe this image in one short sentence. ASSISTANT:"
+  caption_max_new_tokens: 40
+  open:
+    num_beams: 6
+    n_return: 4
+    max_new_tokens: 8
+    rank_mode: sum
 seeker:
   backend: ollama
   model: qwen2.5:3b
