@@ -33,6 +33,9 @@
 - **D25 (Confidence bins):** Accuracy by top-1 confidence bin is computed on dev only and is used only to choose the eta grid (Phase 5); the test split is never used for it. Status: decided, ours.
 - **D26 (Drive storage & test guard):** Results and the model-output cache are stored on Google Drive (`siri_results/`) so a Colab disconnect loses no work. The test split is locked by `common/guard.py`: it needs `--allow_test` and `configs/frozen.yaml`, which does not exist until Phase 5. Status: decided, ours.
 - **D27 (Smoke-test observation):** (observation, not a decision) In a 10-example smoke test on dev, every closed-question top-1 confidence was between 0.50 and 0.71. The full dev baseline will show whether accuracy varies with confidence. Any change to the VLM prompt wording will be compared on dev only. Status: decided, ours.
+- **D28 (rank_mode):** `rank_mode` stays `"sum"` (the mean version differs by one question on VQA-RAD open dev). Status: decided, ours.
+- **D29 (VLM prompt):** The VLM prompt (D19) is not tuned. D27 allowed a prompt comparison on dev only if accuracy were flat across confidence bins; Winoground bins are not flat and VQA-RAD dev has only 40 images. Status: decided, ours.
+- **D30 (VQA-RAD dev observation):** (observation) VQA-RAD closed dev accuracy equals the majority-class rate, and the VQA-RAD open top-2 ceiling under exact match is 0.148. Status: decided, ours.
 - **Caption:** Exact prompt per VLM — status: undecided
 - **Question prompt:** Exact template per VLM — status: undecided
 - **Relevant issue:** Prompt text and examples — status: undecided
