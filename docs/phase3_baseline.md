@@ -31,3 +31,23 @@ cell. The test split was not used.
 Winoground 706 s for 480 questions (1.47 s each). VQA-RAD 961 s for 274
 (closed 1.42 s, open 6.11 s). The mean-ranking run took 195 s but reused
 cached closed-question results, so its timings are not comparable.
+
+## Diagnostics (dev only)
+Closed-question (gold, prediction) counts:
+- Winoground: (yes,no) 46; (no,no) 74; (no,yes) 166; (yes,yes) 194.
+  Predicted-yes share 0.75; gold yes 0.50. Recall on yes 0.808, on no
+  0.308.
+- VQA-RAD closed: (no,yes) 47; (yes,yes) 47; (no,no) 37; (yes,no) 21.
+  Predicted-yes share 0.618; gold yes 0.447. Recall on yes 0.691, on no
+  0.440; balanced accuracy about 0.565 (derived).
+- So the model is biased toward "yes"; it is not following the majority
+  label. Correction to the earlier remark: the equality between closed
+  accuracy (0.553) and the always-no rate (0.553) is a coincidence of
+  two opposing effects.
+
+VQA-RAD open, first 25 dev rows (inspected on dev): top-1 mismatches
+caused by spelling or phrasing include 'X ray' vs gold 'xray'
+('Xray' was candidate 2), 'Left' vs gold 'on the left', '0'/'1' vs gold
+'one'. Two near-identical spellings can occupy both candidate slots.
+Top-1 is 0.074 and top-2 is 0.148 (18 of 122 is the top-2 count implied
+by 0.148; derived).

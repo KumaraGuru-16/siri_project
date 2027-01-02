@@ -36,6 +36,9 @@
 - **D28 (rank_mode):** `rank_mode` stays `"sum"` (the mean version differs by one question on VQA-RAD open dev). Status: decided, ours.
 - **D29 (VLM prompt):** The VLM prompt (D19) is not tuned. D27 allowed a prompt comparison on dev only if accuracy were flat across confidence bins; Winoground bins are not flat and VQA-RAD dev has only 40 images. Status: decided, ours.
 - **D30 (VQA-RAD dev observation):** (observation) VQA-RAD closed dev accuracy equals the majority-class rate, and the VQA-RAD open top-2 ceiling under exact match is 0.148. Status: decided, ours.
+- **D31 (Open-ended exact match):** Open-ended answers keep the exact-match metric of D15 (normalised text). Its strictness was observed on dev (`'X ray'` vs `'xray'`, `'on the left'` vs `'left'`, `'one'` vs `'1'`). The metric is not changed after seeing dev outputs; a lenient variant may be added later as a clearly labelled secondary metric. Status: decided, ours.
+- **D32 (Main SIRI comparisons):** Main SIRI comparisons use Winoground and VQA-RAD closed questions. VQA-RAD open is reported separately (baseline top-1 0.074, top-2 ceiling 0.148) and is run through SIRI only if time allows. The paper text we read does not state how open-ended VQA-RAD questions were handled. Status: decided, ours.
+- **D33 (Yes-bias observation & plan):** (observation and plan) The VLM is biased toward `"yes"` (Winoground 0.75, VQA-RAD closed 0.618 predicted-yes). Phase 5 must include a calibrated-threshold control (threshold on `P(yes)` chosen on dev, then frozen) so that any SIRI gain can be separated from simple de-biasing. The Winoground text/image/group scores compare `P(yes)` within pairs, so they are not affected by the bias. Status: decided, ours.
 - **Caption:** Exact prompt per VLM — status: undecided
 - **Question prompt:** Exact template per VLM — status: undecided
 - **Relevant issue:** Prompt text and examples — status: undecided
